@@ -26,6 +26,8 @@ The original course version is preserved separately in the `course-final` branch
 
 ## Features
 
+- English (EN-US, default), Brazilian Portuguese (PT-BR) and Spanish (ES), with saved language preference. Contact data is preserved and phone validation retains the existing Brazilian format.
+
 - Create contacts
 - Edit existing contacts
 - Remove contacts
