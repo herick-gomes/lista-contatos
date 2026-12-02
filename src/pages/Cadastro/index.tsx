@@ -1,8 +1,11 @@
+import LanguageSelector from '../../components/LanguageSelector'
+import { useLanguage } from '../../i18n'
 import Formulario from '../../containers/Formulario'
 
 import * as S from './styles'
 
 const Cadastro = () => {
+    const { t } = useLanguage()
     return (
         <S.Page>
             <S.BackgroundGlowOne />
@@ -15,21 +18,20 @@ const Cadastro = () => {
 
                         <S.BrandText>
                             <strong>Contact Manager</strong>
-                            <span>Personal workspace</span>
+                            <span>{t("Personal workspace")}</span>
                         </S.BrandText>
                     </S.Brand>
+                    <div style={{ marginTop: 20 }}><LanguageSelector /></div>
 
                     <S.SideMain>
-                        <S.Eyebrow>NEW CONNECTION</S.Eyebrow>
+                        <S.Eyebrow>{t("NEW CONNECTION")}</S.Eyebrow>
 
                         <S.SideTitle>
-                            Add someone to
-                            <span> your network.</span>
+                            {t("Add someone to")} <span>{t("your network.")}</span>
                         </S.SideTitle>
 
                         <S.SideDescription>
-                            Save essential contact information in one organized,
-                            private and easy-to-access workspace.
+                            {t("Save essential contact information in one organized, private and easy-to-access workspace.")}
                         </S.SideDescription>
 
                         <S.FeatureList>
@@ -59,9 +61,9 @@ const Cadastro = () => {
                                 </S.FeatureIcon>
 
                                 <div>
-                                    <strong>Duplicate protection</strong>
+                                    <strong>{t("Duplicate protection")}</strong>
                                     <span>
-                                        Names, emails and phone numbers are checked before saving.
+                                        {t("Names, emails and phone numbers are checked before saving.")}
                                     </span>
                                 </div>
                             </S.Feature>
@@ -84,9 +86,9 @@ const Cadastro = () => {
                                 </S.FeatureIcon>
 
                                 <div>
-                                    <strong>Smart formatting</strong>
+                                    <strong>{t("Smart formatting")}</strong>
                                     <span>
-                                        Contact details are normalized automatically while you type.
+                                        {t("Contact details are normalized automatically while you type.")}
                                     </span>
                                 </div>
                             </S.Feature>
@@ -119,9 +121,9 @@ const Cadastro = () => {
                                 </S.FeatureIcon>
 
                                 <div>
-                                    <strong>Local persistence</strong>
+                                    <strong>{t("Local persistence")}</strong>
                                     <span>
-                                        Your contacts remain available after refreshing the page.
+                                        {t("Your contacts remain available after refreshing the page.")}
                                     </span>
                                 </div>
                             </S.Feature>
@@ -130,7 +132,7 @@ const Cadastro = () => {
 
                     <S.SideFooter>
                         <S.StatusDot />
-                        Data stored locally on this device
+                        {t("Data stored locally on this device")}
                     </S.SideFooter>
                 </S.SideContent>
 
@@ -139,7 +141,7 @@ const Cadastro = () => {
                         <S.FormHeader>
                             <S.BackLink to="/">
                                 <span>←</span>
-                                Back to contacts
+                                {t("Back to contacts")}
                             </S.BackLink>
 
                             <S.FormIcon>
@@ -174,16 +176,15 @@ const Cadastro = () => {
                             </S.FormIcon>
 
                             <S.FormEyebrow>
-                                CONTACT PROFILE
+                                {t("CONTACT PROFILE")}
                             </S.FormEyebrow>
 
                             <S.Title>
-                                Create a new contact
+                                {t("Create a new contact")}
                             </S.Title>
 
                             <S.Subtitle>
-                                Add their essential information below. We will validate and
-                                format everything before saving.
+                                {t("Add their essential information below. We will validate and format everything before saving.")}
                             </S.Subtitle>
                         </S.FormHeader>
 
@@ -195,7 +196,7 @@ const Cadastro = () => {
                             <S.PrivacyIcon>◎</S.PrivacyIcon>
 
                             <span>
-                                This project stores contact data locally in your browser.
+                                {t("This project stores contact data locally in your browser.")}
                             </span>
                         </S.PrivacyNote>
                     </S.FormCard>

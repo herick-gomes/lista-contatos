@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import { useEffect, useMemo, useState } from 'react'
 import {
     Link,
@@ -26,6 +27,7 @@ type LocationState = {
 }
 
 const ListaDeContatos = () => {
+    const { t } = useLanguage()
     const contatos = useSelector(
         (state: RootReducer) => state.contatos.itens
     )
@@ -140,14 +142,13 @@ const ListaDeContatos = () => {
                 <S.TopBar>
                     <div>
                         <S.Eyebrow>
-                            CONTACT DATABASE
+                            {t("CONTACT DATABASE")}
                         </S.Eyebrow>
 
-                        <S.Titulo>People</S.Titulo>
+                        <S.Titulo>{t("People")}</S.Titulo>
 
                         <S.Subtitle>
-                            Keep the people that matter organized and
-                            easy to reach.
+                            {t("Keep the people that matter organized and easy to reach.")}
                         </S.Subtitle>
                     </div>
 
@@ -158,8 +159,8 @@ const ListaDeContatos = () => {
 
                         <S.StatLabel>
                             {contatos.length === 1
-                                ? 'saved contact'
-                                : 'saved contacts'}
+                                ? t("saved contact")
+                                : t("saved contacts")}
                         </S.StatLabel>
                     </S.HeaderStat>
                 </S.TopBar>
@@ -196,15 +197,15 @@ const ListaDeContatos = () => {
                             onChange={(event) =>
                                 setSearch(event.target.value)
                             }
-                            placeholder="Search by name, email or phone..."
-                            aria-label="Search contacts"
+                            placeholder={t("Search by name, email or phone...")}
+                            aria-label={t("Search contacts")}
                         />
 
                         {search && (
                             <S.ClearSearch
                                 type="button"
                                 onClick={() => setSearch('')}
-                                aria-label="Clear search"
+                                aria-label={t("Clear search")}
                             >
                                 ×
                             </S.ClearSearch>
@@ -214,8 +215,8 @@ const ListaDeContatos = () => {
                     <S.ResultCount>
                         {filteredContacts.length}{' '}
                         {filteredContacts.length === 1
-                            ? 'result'
-                            : 'results'}
+                            ? t("result")
+                            : t("results")}
                     </S.ResultCount>
                 </S.Toolbar>
 
@@ -237,14 +238,14 @@ const ListaDeContatos = () => {
 
                         <S.EmptyTitle>
                             {hasSearch
-                                ? 'No contacts found'
-                                : 'Your contact list is empty'}
+                                ? t("No contacts found")
+                                : t("Your contact list is empty")}
                         </S.EmptyTitle>
 
                         <S.EmptyDescription>
                             {hasSearch
-                                ? `We couldn't find anything matching "${search}".`
-                                : 'Create your first contact to start building your personal network.'}
+                                ? t('We couldn\'t find anything matching "{query}".', { query: search })
+                                : t("Create your first contact to start building your personal network.")}
                         </S.EmptyDescription>
 
                         {hasSearch ? (
@@ -252,12 +253,12 @@ const ListaDeContatos = () => {
                                 type="button"
                                 onClick={() => setSearch('')}
                             >
-                                Clear search
+                                {t("Clear search")}
                             </S.EmptyAction>
                         ) : (
                             <Link to="/novo">
                                 <S.EmptyAction type="button">
-                                    Add first contact
+                                    {t("Add first contact")}
                                 </S.EmptyAction>
                             </Link>
                         )}
