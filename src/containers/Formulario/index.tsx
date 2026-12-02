@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import { FormEvent, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
@@ -26,6 +27,7 @@ type FormErrors = {
 }
 
 const Formulario = () => {
+    const { t } = useLanguage()
     const dispatch = useDispatch()
     const navigate = useNavigate()
 
@@ -112,7 +114,7 @@ const Formulario = () => {
         navigate('/', {
             state: {
                 notification: {
-                    message: `${novoContato.nome} was added to your contacts.`,
+                    message: t('{name} was added to your contacts.', { name: novoContato.nome }),
                     type: 'success'
                 }
             }
@@ -156,13 +158,13 @@ const Formulario = () => {
         <S.Form onSubmit={cadastrarContato} noValidate>
             <S.FieldGroup>
                 <S.Label htmlFor="name">
-                    Full name
+                    {t("Full name")}
                 </S.Label>
 
                 <S.Campo
                     id="name"
                     type="text"
-                    placeholder="e.g. Alex Morgan"
+                    placeholder={t("e.g. Alex Morgan")}
                     value={nome}
                     onChange={(event) =>
                         handleNameChange(event.target.value)
@@ -177,14 +179,14 @@ const Formulario = () => {
 
                 {errors.nome && (
                     <S.ErrorMessage id="name-error">
-                        {errors.nome}
+                        {t(errors.nome)}
                     </S.ErrorMessage>
                 )}
             </S.FieldGroup>
 
             <S.FieldGroup>
                 <S.Label htmlFor="email">
-                    Email address
+                    {t("Email address")}
                 </S.Label>
 
                 <S.Campo
@@ -208,14 +210,14 @@ const Formulario = () => {
 
                 {errors.email && (
                     <S.ErrorMessage id="email-error">
-                        {errors.email}
+                        {t(errors.email)}
                     </S.ErrorMessage>
                 )}
             </S.FieldGroup>
 
             <S.FieldGroup>
                 <S.Label htmlFor="phone">
-                    Phone number
+                    {t("Phone number")}
                 </S.Label>
 
                 <S.Campo
@@ -237,21 +239,21 @@ const Formulario = () => {
 
                 {errors.telefone && (
                     <S.ErrorMessage id="phone-error">
-                        {errors.telefone}
+                        {t(errors.telefone)}
                     </S.ErrorMessage>
                 )}
             </S.FieldGroup>
 
             <S.GrupoBotoes>
                 <Botao type="submit">
-                    Save contact
+                    {t("Save contact")}
                 </Botao>
 
                 <Botao
                     variante="secundario"
                     onClick={() => navigate('/')}
                 >
-                    Cancel
+                    {t("Cancel")}
                 </Botao>
             </S.GrupoBotoes>
         </S.Form>
