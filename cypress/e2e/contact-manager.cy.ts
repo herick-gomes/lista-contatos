@@ -5,6 +5,7 @@ describe('Contact Manager', () => {
         cy.visit('/', {
             onBeforeLoad(window) {
                 window.localStorage.setItem(storageKey, '[]')
+                window.localStorage.removeItem('contact-manager:language')
             }
         })
     }
@@ -171,5 +172,30 @@ describe('Contact Manager', () => {
 
             expect(storedContacts).to.have.length(0)
         })
+    })
+})
+
+describe('Contact Manager language selection', () => {
+    it('persists PT-BR and ES, translates validation and preserves form data', () => {
+        cy.visit('/', { onBeforeLoad(win) {
+            win.localStorage.setItem('contact-manager:contacts', '[]')
+            win.localStorage.removeItem('contact-manager:language')
+        } })
+        cy.contains('Your contact list is empty').should('be.visible')
+        cy.get('[aria-label="Language / Idioma"]').select('pt-BR')
+        cy.contains('Sua lista de contatos está vazia').should('be.visible')
+        cy.contains('button', 'Adicionar contato').click()
+        cy.get('#name').type('Alex Morgan')
+        cy.get('[aria-label="Language / Idioma"]').select('es')
+        cy.get('#name').should('have.value', 'Alex Morgan')
+        cy.contains('button', 'Guardar contacto').click()
+        cy.contains('Introduce un correo electrónico válido.').should('be.visible')
+        cy.reload()
+        cy.get('[aria-label="Language / Idioma"]').should('have.value', 'es')
+        cy.contains('Crear un contacto').should('be.visible')
+        cy.get('[aria-label="Language / Idioma"]').select('en-US')
+        cy.contains('Create a new contact').should('be.visible')
+        cy.viewport(390, 844)
+        cy.document().then(doc => expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1))
     })
 })
