@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
@@ -38,6 +39,7 @@ const Contato = ({
     contato,
     onNotify
 }: Props) => {
+    const { t } = useLanguage()
     const dispatch = useDispatch()
 
     const contatos = useSelector(
@@ -164,7 +166,7 @@ const Contato = ({
         setEstaEditando(false)
 
         onNotify(
-            `${cleanNome}'s contact details were updated.`
+            t("{name}'s contact details were updated.", { name: cleanNome })
         )
     }
 
@@ -179,7 +181,7 @@ const Contato = ({
 
     const removerContato = () => {
         const shouldRemove = window.confirm(
-            `Remove ${contato.nome} from your contacts?`
+            t('Remove {name} from your contacts?', { name: contato.nome })
         )
 
         if (!shouldRemove) {
@@ -189,7 +191,7 @@ const Contato = ({
         dispatch(remover(contato.id))
 
         onNotify(
-            `${contato.nome} was removed from your contacts.`,
+            t('{name} was removed from your contacts.', { name: contato.nome }),
             'danger'
         )
     }
@@ -218,7 +220,7 @@ const Contato = ({
 
                 <S.ContactIdentity>
                     <S.ContactLabel>
-                        CONTACT
+                        {t("CONTACT")}
                     </S.ContactLabel>
 
                     {!estaEditando && (
@@ -231,7 +233,7 @@ const Contato = ({
                 {!estaEditando && (
                     <S.StatusBadge>
                         <S.StatusDot />
-                        Saved
+                        {t("Saved")}
                     </S.StatusBadge>
                 )}
             </S.ContactHeader>
@@ -242,7 +244,7 @@ const Contato = ({
                         <S.Label
                             htmlFor={`name-${contato.id}`}
                         >
-                            Full name
+                            {t("Full name")}
                         </S.Label>
 
                         <S.Campo
@@ -259,7 +261,7 @@ const Contato = ({
 
                         {errors.nome && (
                             <S.ErrorMessage>
-                                {errors.nome}
+                                {t(errors.nome)}
                             </S.ErrorMessage>
                         )}
                     </S.FieldGroup>
@@ -268,7 +270,7 @@ const Contato = ({
                         <S.Label
                             htmlFor={`email-${contato.id}`}
                         >
-                            Email address
+                            {t("Email address")}
                         </S.Label>
 
                         <S.Campo
@@ -290,7 +292,7 @@ const Contato = ({
 
                         {errors.email && (
                             <S.ErrorMessage>
-                                {errors.email}
+                                {t(errors.email)}
                             </S.ErrorMessage>
                         )}
                     </S.FieldGroup>
@@ -299,7 +301,7 @@ const Contato = ({
                         <S.Label
                             htmlFor={`phone-${contato.id}`}
                         >
-                            Phone number
+                            {t("Phone number")}
                         </S.Label>
 
                         <S.Campo
@@ -324,7 +326,7 @@ const Contato = ({
 
                         {errors.telefone && (
                             <S.ErrorMessage>
-                                {errors.telefone}
+                                {t(errors.telefone)}
                             </S.ErrorMessage>
                         )}
                     </S.FieldGroup>
@@ -397,14 +399,14 @@ const Contato = ({
                 {estaEditando ? (
                     <>
                         <Botao onClick={salvarEdicao}>
-                            Save changes
+                            {t("Save changes")}
                         </Botao>
 
                         <Botao
                             variante="secundario"
                             onClick={cancelarEdicao}
                         >
-                            Cancel
+                            {t("Cancel")}
                         </Botao>
                     </>
                 ) : (
@@ -414,14 +416,14 @@ const Contato = ({
                                 setEstaEditando(true)
                             }
                         >
-                            Edit contact
+                            {t("Edit contact")}
                         </Botao>
 
                         <Botao
                             variante="perigo"
                             onClick={removerContato}
                         >
-                            Remove
+                            {t("Remove")}
                         </Botao>
                     </>
                 )}
