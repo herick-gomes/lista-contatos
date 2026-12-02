@@ -1,3 +1,4 @@
+import { useLanguage } from '../../i18n'
 import * as S from './styles'
 
 export type ToastType = 'success' | 'danger'
@@ -13,6 +14,7 @@ const Toast = ({
     type = 'success',
     onClose
 }: Props) => {
+    const { t } = useLanguage()
     return (
         <S.Container
             $type={type}
@@ -54,7 +56,7 @@ const Toast = ({
 
             <S.Content>
                 <S.Label>
-                    {type === 'success' ? 'Success' : 'Contact removed'}
+                    {type === 'success' ? t("Success") : t("Contact removed")}
                 </S.Label>
 
                 <S.Message>{message}</S.Message>
@@ -63,7 +65,7 @@ const Toast = ({
             <S.CloseButton
                 type="button"
                 onClick={onClose}
-                aria-label="Close notification"
+                aria-label={t("Close notification")}
             >
                 ×
             </S.CloseButton>
