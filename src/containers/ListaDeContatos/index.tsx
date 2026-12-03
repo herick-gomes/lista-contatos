@@ -94,6 +94,7 @@ const ListaDeContatos = () => {
                     .includes(normalizedSearch)
 
                 const matchesPhone =
+                    /^[\d\s()+-]+$/.test(normalizedSearch) &&
                     phoneSearch.length > 0 &&
                     normalizePhone(contato.telefone).includes(
                         phoneSearch
