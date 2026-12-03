@@ -102,12 +102,12 @@ const Formulario = () => {
             return
         }
 
-        const novoContato = new Contato(
-            cleanName(nome),
-            normalizeEmail(email),
-            formatPhone(telefone),
-            Date.now()
-        )
+        const novoContato: Contato = {
+            nome: cleanName(nome),
+            email: normalizeEmail(email),
+            telefone: formatPhone(telefone),
+            id: contatos.reduce((max, contato) => Math.max(max, contato.id), 0) + 1
+        }
 
         dispatch(adicionar(novoContato))
 

@@ -106,7 +106,7 @@ export const Container = styled.div`
   margin: 0 auto;
 
   @media (max-width: 920px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
 
     width: min(680px, calc(100% - 40px));
   }
@@ -230,6 +230,7 @@ export const SideTitle = styled.h1`
   line-height: 1.04;
 
   letter-spacing: -2.3px;
+  overflow-wrap: anywhere;
 
   span {
     color: ${cores.verde};

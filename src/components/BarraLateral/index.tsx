@@ -44,7 +44,7 @@ const BarraLateral = () => {
                 <S.OverviewNumber>{contatos.length}</S.OverviewNumber>
 
                 <S.OverviewText>
-                    {t(contatos.length === 1 ? 'contact safely stored on this device' : 'contacts safely stored on this device')}
+                    {t(contatos.length === 1 ? 'contact stored in this browser' : 'contacts stored in this browser')}
                 </S.OverviewText>
             </S.Overview>
 
@@ -57,7 +57,7 @@ const BarraLateral = () => {
 
             <S.FooterNote>
                 <S.StatusDot />
-                {t("Local data protection")}
+                {t("Local browser storage")}
             </S.FooterNote>
         </S.Aside>
     )

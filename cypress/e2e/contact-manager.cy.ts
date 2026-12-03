@@ -199,3 +199,68 @@ describe('Contact Manager language selection', () => {
         cy.document().then(doc => expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1))
     })
 })
+
+describe('Portfolio polish', () => {
+    const key = 'contact-manager:contacts'
+    it('recovers valid records from a malformed saved contact array', () => {
+        cy.visit('/', { onBeforeLoad(win) {
+            win.localStorage.setItem(key, JSON.stringify([
+                null, { id: 2, nome: 'Invalid' },
+                { id: 3, nome: 'Taylor Reed', email: 'taylor@example.com', telefone: '(21) 98765-4321' },
+                { id: 3, nome: 'Duplicate ID', email: 'duplicate@example.com', telefone: '(11) 91234-5678' }
+            ]))
+            win.localStorage.removeItem('contact-manager:language')
+        } })
+        cy.contains('Taylor Reed').should('be.visible')
+        cy.contains('Duplicate ID').should('not.exist')
+        cy.contains('1 result').should('be.visible')
+        cy.get('a[href="tel:+5521987654321"]').should('exist')
+        cy.contains('button', 'Edit contact').click()
+        cy.get('input[id="email-3"]').clear().type('invalid')
+        cy.contains('button', 'Save changes').click()
+        cy.get('#email-3').should('have.attr', 'aria-invalid', 'true')
+        cy.contains('button', 'Cancel').click()
+        cy.get('[aria-label="Search contacts"]').type('unknown9')
+        cy.contains('No contacts found').should('be.visible')
+    })
+
+    it('supports direct registration navigation and prevents normalized duplicates', () => {
+        cy.visit('/novo', { onBeforeLoad(win) {
+            win.localStorage.setItem(key, JSON.stringify([
+                { id: 1, nome: 'Alex Morgan', email: 'alex@example.com', telefone: '(21) 98765-4321' }
+            ]))
+            win.localStorage.removeItem('contact-manager:language')
+        } })
+        cy.contains('Create a new contact').should('be.visible')
+        cy.get('#name').type('alex  morgan')
+        cy.get('#email').type('ALEX@example.com')
+        cy.get('#phone').type('21987654321')
+        cy.contains('button', 'Save contact').click()
+        cy.contains('A contact with this name already exists.').should('be.visible')
+        cy.contains('A contact with this email already exists.').should('be.visible')
+        cy.contains('A contact with this phone number already exists.').should('be.visible')
+        cy.reload()
+        cy.contains('Create a new contact').should('be.visible')
+    })
+
+    it('fits dashboard and form across languages on small screens', () => {
+        cy.visit('/', { onBeforeLoad(win) {
+            win.localStorage.removeItem(key)
+            win.localStorage.removeItem('contact-manager:language')
+        } })
+        cy.contains('alex@example.com').should('be.visible')
+        for (const lang of ['en-US', 'pt-BR', 'es']) {
+            cy.get('[aria-label="Language / Idioma"]').select(lang)
+            for (const width of [320, 390, 768, 1440]) {
+                cy.viewport(width, 900)
+                cy.document().then(doc => expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1))
+            }
+        }
+        cy.visit('/novo')
+        for (const lang of ['en-US', 'pt-BR', 'es']) {
+            cy.get('[aria-label="Language / Idioma"]').select(lang)
+            cy.viewport(320, 844)
+            cy.document().then(doc => expect(doc.documentElement.scrollWidth).to.be.at.most(doc.documentElement.clientWidth + 1))
+        }
+    })
+})

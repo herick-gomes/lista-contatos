@@ -149,12 +149,12 @@ const Contato = ({
 
         dispatch(
             editar(
-                new ContatoModel(
-                    cleanNome,
-                    cleanEmail,
-                    cleanTelefone,
-                    contato.id
-                )
+                {
+                    nome: cleanNome,
+                    email: cleanEmail,
+                    telefone: cleanTelefone,
+                    id: contato.id
+                } satisfies ContatoModel
             )
         )
 
@@ -256,11 +256,13 @@ const Contato = ({
                                 clearError('nome')
                             }}
                             $hasError={Boolean(errors.nome)}
+                            aria-invalid={Boolean(errors.nome)}
+                            aria-describedby={errors.nome ? `name-error-${contato.id}` : undefined}
                             autoComplete="name"
                         />
 
                         {errors.nome && (
-                            <S.ErrorMessage>
+                            <S.ErrorMessage id={`name-error-${contato.id}`}>
                                 {t(errors.nome)}
                             </S.ErrorMessage>
                         )}
@@ -287,11 +289,13 @@ const Contato = ({
                                 )
                             }
                             $hasError={Boolean(errors.email)}
+                            aria-invalid={Boolean(errors.email)}
+                            aria-describedby={errors.email ? `email-error-${contato.id}` : undefined}
                             autoComplete="email"
                         />
 
                         {errors.email && (
-                            <S.ErrorMessage>
+                            <S.ErrorMessage id={`email-error-${contato.id}`}>
                                 {t(errors.email)}
                             </S.ErrorMessage>
                         )}
@@ -320,12 +324,14 @@ const Contato = ({
                             $hasError={Boolean(
                                 errors.telefone
                             )}
+                            aria-invalid={Boolean(errors.telefone)}
+                            aria-describedby={errors.telefone ? `phone-error-${contato.id}` : undefined}
                             autoComplete="tel"
                             inputMode="tel"
                         />
 
                         {errors.telefone && (
-                            <S.ErrorMessage>
+                            <S.ErrorMessage id={`phone-error-${contato.id}`}>
                                 {t(errors.telefone)}
                             </S.ErrorMessage>
                         )}
@@ -367,7 +373,7 @@ const Contato = ({
                     </S.DetailLink>
 
                     <S.DetailLink
-                        href={`tel:${normalizePhone(
+                        href={`tel:+55${normalizePhone(
                             contato.telefone
                         )}`}
                     >

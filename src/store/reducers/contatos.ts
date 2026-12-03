@@ -7,18 +7,8 @@ type ContatosState = {
 
 const initialState: ContatosState = {
     itens: [
-        new Contato(
-            'Herick Gomes',
-            'hrckgomes@gmail.com',
-            '(21) 99999-9999',
-            1
-        ),
-        new Contato(
-            'João Silva',
-            'joao@email.com',
-            '(11) 98888-8888',
-            2
-        )
+        { nome: 'Alex Morgan', email: 'alex@example.com', telefone: '(21) 90000-0001', id: 1 },
+        { nome: 'João Silva', email: 'joao@example.com', telefone: '(11) 90000-0002', id: 2 }
     ]
 }
 
@@ -27,7 +17,7 @@ const contatosSlice = createSlice({
     initialState,
     reducers: {
         adicionar: (state, action: PayloadAction<Contato>) => {
-            state.itens.push(action.payload)
+            state.itens.push({ ...action.payload })
         },
 
         remover: (state, action: PayloadAction<number>) => {
@@ -42,7 +32,7 @@ const contatosSlice = createSlice({
             )
 
             if (index >= 0) {
-                state.itens[index] = action.payload
+                state.itens[index] = { ...action.payload }
             }
         }
     }
