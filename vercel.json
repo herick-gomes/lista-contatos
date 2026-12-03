@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/novo", "destination": "/index.html" }]
+}
