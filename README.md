@@ -159,7 +159,7 @@ This means saved contacts remain available after:
 - Closing and reopening the browser
 - Returning to the application later
 
-No external backend or database is required for the current version.
+No external backend or database is required for the current version. Two fictional sample contacts appear on the first visit; they can be edited or deleted. Data is stored in this browser, not encrypted by the application, backed up or synchronized across devices. Use fictional information in the public demo.
 
 ---
 
@@ -496,7 +496,7 @@ The current version stores information locally in the browser and does not use a
 
 **Herick Gomes**
 
-Front-End Developer focused on building responsive and interactive web experiences with React, TypeScript and JavaScript.
+Full-Stack Developer — this project demonstrates React, TypeScript and frontend state management.
 
 GitHub:
 
