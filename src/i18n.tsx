@@ -19,21 +19,21 @@ const messages: Record<string, [string, string]> = {
     "Visão geral",
     "Vista general"
   ],
-  "contact safely stored on this device": [
-    "contato salvo neste dispositivo",
-    "contacto guardado en este dispositivo"
+  "contact stored in this browser": [
+    "contato salvo neste navegador",
+    "contacto guardado en este navegador"
   ],
-  "contacts safely stored on this device": [
-    "contatos salvos neste dispositivo",
-    "contactos guardados en este dispositivo"
+  "contacts stored in this browser": [
+    "contatos salvos neste navegador",
+    "contactos guardados en este navegador"
   ],
   "Add new contact": [
     "Adicionar contato",
     "Añadir contacto"
   ],
-  "Local data protection": [
-    "Proteção de dados locais",
-    "Protección de datos locales"
+  "Local browser storage": [
+    "Armazenamento local do navegador",
+    "Almacenamiento local del navegador"
   ],
   "CONTACT DATABASE": [
     "BASE DE CONTATOS",
